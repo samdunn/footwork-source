@@ -1,5 +1,6 @@
 import { artwork, wheels } from './finishes';
 import * as T from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {
   V,
   axle,
@@ -148,8 +149,8 @@ function wheel(p, x, z, metal, dark, nut, tire) {
     [0.85, -1.3],
   ];
   const geo = new T.LatheGeometry(
-    new T.SplineCurve(profile.map(([a, b]) => new T.Vector2(a, b))).getPoints(64),
-    64,
+    new T.SplineCurve(profile.map(([a, b]) => new T.Vector2(a, b))).getPoints(32),
+    48,
   );
   const colors = [];
   for (let i = 0; i < geo.attributes.position.count; i++) {
@@ -187,7 +188,7 @@ function truck(p, s, tire) {
       cyl(p, dark, bx, gy + 0.024, dz, 0.51, 0.082);
       cyl(p, steel, bx, gy + 0.073, dz, 0.455, 0.042);
       for (const a of [0, Math.PI / 2])
-        box(p, dark, bx, gy + 0.1, dz, 0.59, 0.024, 0.109, 0.01).rotation.y = a + dx * dz;
+        mesh(p, new T.BoxGeometry(0.59, 0.024, 0.109), dark, bx, gy + 0.1, dz).rotation.y = a + dx * dz;
       cyl(p, dark, bx, -1.85, dz, 0.57, 0.13);
       cyl(p, steel, bx, -2.1, dz, 0.48, 0.44, 6);
       cyl(p, dark, bx, -2.33, dz, 0.28, 0.05);
@@ -245,6 +246,26 @@ function truck(p, s, tire) {
   for (const side of [-1, 1]) wheel(moving, x, side * 8.45, steel, dark, nut, tire);
   return steering;
 }
+// Batch rigid siblings only. Each hanger still pivots independently.
+function batchHardware(parent) {
+  const batches = new Map();
+  for (const part of parent.children) {
+    if (part.isGroup) batchHardware(part);
+    if (!part.isMesh || !part.geometry.index || part.material.vertexColors) continue;
+    if (!batches.has(part.material)) batches.set(part.material, []);
+    batches.get(part.material).push(part);
+  }
+  for (const [mat, parts] of batches) {
+    if (parts.length < 2) continue;
+    const merged = mergeGeometries(parts.map((part) => {
+      part.updateMatrix();
+      return part.geometry.applyMatrix4(part.matrix);
+    }));
+    parent.remove(...parts);
+    mesh(parent, merged, mat);
+  }
+}
+
 export function buildBoard() {
   const root = new T.Group();
   root.name = 'Maple deck';
@@ -252,6 +273,7 @@ export function buildBoard() {
   const tire = material(wheels[0][1], 0.46);
   tire.vertexColors = true;
   const trucks = [truck(root, -1, tire), truck(root, 1, tire)];
+  batchHardware(root);
   return {
     root,
     top,

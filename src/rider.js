@@ -253,7 +253,14 @@ export function makeLeg() {
   shin.material.side = T.FrontSide;
   shin.frustumCulled = false;
   shin.renderOrder = 4;
-  const { position } = geo.attributes;
+  const { position, normal } = geo.attributes;
+  // Only the vertical UV is used for the fade. Join the last face to the
+  // first vertex so normal calculation wraps smoothly around the calf.
+  for (let i = 0; i < geo.index.count; i++) {
+    const index = geo.index.getX(i);
+    if (index % (around + 1) === around) geo.index.setX(i, index - around);
+  }
+  normal.setUsage(T.DynamicDrawUsage);
   position.setUsage(T.DynamicDrawUsage);
   function pose(ankle, hip, side, rot, yawBody) {
     const cuff = V(0, 1, 0).applyQuaternion(rot);
