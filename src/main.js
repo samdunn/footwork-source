@@ -2,6 +2,7 @@ import './style.css';
 import { setupMenu } from './settings';
 import { createStudio } from './studio';
 import { pages, groups } from './pages.mjs';
+import { updatePreview } from './sharing.mjs';
 import { clamp } from './shape.mjs';
 const $ = (s) => document.querySelector(s);
 const canvas = $('canvas'),
@@ -64,7 +65,7 @@ function choose(index, navigate = true) {
   choice.scrollIntoView({ block: 'nearest' });
   select(choices, choices[index]);
   $('#trick-select').value = index;
-  document.title = 'Footwork · ' + trick.name;
+  updatePreview(pages[index]);
   scrub.setAttribute('aria-label', trick.name + ' timeline');
   canvas.setAttribute(
     'aria-label',
