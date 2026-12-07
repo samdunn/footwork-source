@@ -217,7 +217,7 @@
   main:has(#settings:popover-open) {
     grid-template-rows: auto 1fr min(365px, 56dvh);
   }
-  main:has(#settings:popover-open) :is(.cue, footer, #help, .project-links) {
+  main:has(#settings:popover-open) :is(.cue, footer, #help) {
     display: none;
   }
   #decks button {

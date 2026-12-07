@@ -52,8 +52,7 @@ button {
   min-width: 44px;
   min-height: 44px;
 }
-.project-links a:focus-visible,
-#header-source:focus-visible,
+header a:focus-visible,
 button:focus-visible,
 select:focus-visible,
 input:focus-visible,
@@ -71,7 +70,7 @@ footer,
 .cue,
 .playback,
 .speeds,
-h1,
+h1 a,
 .trick {
   display: flex;
   align-items: center;
@@ -93,8 +92,20 @@ h2,
 h1 {
   font-size: clamp(36px, 3.3vw, 61px);
   letter-spacing: -0.037em;
-  gap: 0.25em;
   font-weight: 690;
+}
+h1 a {
+  gap: 0.25em;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 6px;
+}
+h1 a::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 44px;
+  transform: translateY(-50%);
 }
 h1 svg {
   width: 1.2em;
@@ -132,7 +143,7 @@ label svg {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
-#header-source:is(:hover, :focus-visible) {
+header a:is(:hover, :focus-visible) {
   color: var(--blue);
 }
 .views {
@@ -221,31 +232,6 @@ canvas:active {
   transform: translate(-50%, -50%);
   text-align: center;
   color: #626472;
-}
-.project-links {
-  position: absolute;
-  bottom: 0;
-  right: calc(var(--gutter) + 36px);
-  display: flex;
-  gap: 10px;
-}
-.project-links a {
-  display: flex;
-  align-items: center;
-  gap: 3px;
-  min-height: 44px;
-  padding: 0 5px;
-  color: #60626c;
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-  border-radius: 8px;
-  touch-action: manipulation;
-}
-.project-links a:is(:hover, :focus-visible) {
-  color: var(--blue);
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 #help {
   position: absolute;
@@ -445,8 +431,6 @@ dialog p {
 @media (max-width: 880px) {
   :root {--rail:0px}
   .identity {top:4px;left:calc(var(--gutter) + 10px);transform:none}
-  .project-links a { font-size: 13px; }
-  .project-links #source { display: none; }
   .identity h2,#tricks {display:none}
   .compact-tricks {display:block;isolation:isolate;font-size:15px;font-weight:690}
   .compact-tricks select {field-sizing:content;max-width:140px;padding-left:1px}
