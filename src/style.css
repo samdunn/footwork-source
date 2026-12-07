@@ -52,7 +52,8 @@ button {
   min-width: 44px;
   min-height: 44px;
 }
-#source:focus-visible,
+.project-links a:focus-visible,
+#header-source:focus-visible,
 button:focus-visible,
 select:focus-visible,
 input:focus-visible,
@@ -119,6 +120,20 @@ label svg {
   top: 50%;
   transform: translateY(-50%);
   pointer-events: none;
+}
+#header-source {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  margin-inline: -11px;
+  border-radius: 50%;
+  color: var(--ink);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+#header-source:is(:hover, :focus-visible) {
+  color: var(--blue);
 }
 .views {
   gap: 3px;
@@ -207,10 +222,14 @@ canvas:active {
   text-align: center;
   color: #626472;
 }
-#source {
+.project-links {
   position: absolute;
   bottom: 0;
   right: calc(var(--gutter) + 36px);
+  display: flex;
+  gap: 10px;
+}
+.project-links a {
   display: flex;
   align-items: center;
   gap: 3px;
@@ -223,7 +242,7 @@ canvas:active {
   border-radius: 8px;
   touch-action: manipulation;
 }
-#source:is(:hover, :focus-visible) {
+.project-links a:is(:hover, :focus-visible) {
   color: var(--blue);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -425,7 +444,9 @@ dialog p {
 }
 @media (max-width: 880px) {
   :root {--rail:0px}
-  .identity {top:0;left:calc(var(--gutter) + 10px);transform:none}
+  .identity {top:4px;left:calc(var(--gutter) + 10px);transform:none}
+  .project-links a { font-size: 13px; }
+  .project-links #source { display: none; }
   .identity h2,#tricks {display:none}
   .compact-tricks {display:block;isolation:isolate;font-size:15px;font-weight:690}
   .compact-tricks select {field-sizing:content;max-width:140px;padding-left:1px}
@@ -460,8 +481,11 @@ dialog p {
     font-size: 14px;
     gap: 2px;
   }
+  #header-source {
+    margin-left: 0;
+  }
   .views button {
-    padding: 4px 12px;
+    padding: 4px clamp(7px, 3vw, 12px);
   }
   .identity {
     top: -71px;
@@ -522,6 +546,9 @@ dialog p {
     width: auto;
     gap: 12px;
     font-size: 13px;
+  }
+  #header-source {
+    margin-left: 0;
   }
   .views {
     padding: 2px;
@@ -641,6 +668,9 @@ dialog p {
 @media (max-width: 365px) {
   :root {
     --gutter: 14px;
+  }
+  .views button {
+    padding-inline: 7px;
   }
   h1 {
     font-size: 29px;
@@ -792,6 +822,9 @@ dialog p {
 }
 @media (max-width: 365px) {
   .compact-tricks select { max-width: 121px; }
+}
+@media (max-width: 340px) {
+  h1 { font-size: 26px; }
 }
 
 #guides.push span:first-child {

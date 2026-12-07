@@ -60,7 +60,7 @@ For a first edit, change the front shoe’s bank at the 205 ms key in `src/kickf
 ## Getting around
 
 - Drag the canvas to orbit. Scroll to scrub time. Pinch or use + and − to zoom.
-- Angle, Top and Side restore preset views. Top hides the legs and shows setup landmarks when paused. Goofy mirrors the demonstration.
+- Press **1** for Angle, **2** for Top or **3** for Side. Switching views keeps your place in the trick. Top hides the legs and shows setup landmarks when paused. Goofy mirrors the demonstration.
 - Play or press Space. Choose quarter, half or full speed. Loop starts enabled and includes a short hold after landing. Playback starts on request. Switching tricks preserves custom camera orbits, speed, stance and playback state. The Angle preset faces the heel edge for Melon.
 - Tap a stage or drag the timeline to stop at a pose. On phones and touch screens, the two arrows beside the current cue pause playback and jump one teaching stage in either direction. Left and right step by 1/60 second. Shift with either arrow moves between stages. Home and End go to the first and last poses.
 
@@ -76,4 +76,4 @@ For a movement correction, include the trick, stance, view, stage or time, and w
 
 ## License
 
-Footwork’s original code, documentation, lesson data and rendered previews use the [MIT license](LICENSE). [Three.js](https://github.com/mrdoob/three.js/blob/dev/LICENSE) carries its own MIT notice. The bundled fonts retain their SIL Open Font Licenses for [Sunny Marker](public/fonts/OFL.txt) and [TikTok Sans](public/fonts/TikTokSans-OFL.txt). Reference videos and articles belong to their respective creators and are linked here for study.
+Footwork’s original code, documentation, lesson data and rendered previews use the [MIT license](LICENSE). [Three.js](https://github.com/mrdoob/three.js/blob/dev/LICENSE) carries its own MIT notice. The [GitHub mark](https://github.com/primer/octicons) uses the [Octicons MIT license](docs/octicons-LICENSE.txt). The bundled fonts retain their SIL Open Font Licenses for [Sunny Marker](public/fonts/OFL.txt) and [TikTok Sans](public/fonts/TikTokSans-OFL.txt). Reference videos and articles belong to their respective creators and are linked here for study.

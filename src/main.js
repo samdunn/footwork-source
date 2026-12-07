@@ -218,7 +218,8 @@ document.addEventListener('pointerdown', () => {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Tab') keyboardFocus = true;
   if (
-    e.target.closest('#settings, #settings-toggle') ||
+    e.target.closest('#settings') ||
+    e.isComposing ||
     dialog.open ||
     e.target.tagName === 'SELECT' ||
     e.ctrlKey ||
@@ -226,6 +227,13 @@ document.addEventListener('keydown', (e) => {
     e.altKey
   )
     return;
+  const view = views.find((button) => button.getAttribute('aria-keyshortcuts') === e.key);
+  if (view && !e.shiftKey && !$('#settings').matches(':popover-open')) {
+    e.preventDefault();
+    if (!e.repeat) view.click();
+    return;
+  }
+  if (e.target.closest('#settings-toggle')) return;
   if (e.code === 'Space') {
     if (e.target.tagName === 'BUTTON' && e.target !== play && keyboardFocus) return;
     if (!e.repeat) toggle();

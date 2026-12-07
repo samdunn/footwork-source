@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 
 const licenses = [
   ['Footwork', 'LICENSE'],
+  ['Octicons', 'docs/octicons-LICENSE.txt'],
   ['Three.js', 'node_modules/three/LICENSE'],
   ['Sunny Marker', 'public/fonts/OFL.txt'],
   ['TikTok Sans', 'public/fonts/TikTokSans-OFL.txt'],
