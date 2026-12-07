@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Footwork · Ollie</title>
+    <link rel="icon" type="image/svg+xml" href="/skateboard.svg" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>
+          <svg width="56" height="38" viewBox="0 0 56 38" fill="none">
+            <circle cx="14" cy="28" r="5" fill="#222127" />
+            <circle cx="42" cy="28" r="5" fill="#222127" />
+            <path
+              d="M3 12Q6 17 13 17L43 17Q49 17 53 12"
+              stroke="#242224"
+              stroke-width="5"
+              stroke-linecap="round"
+            />
+            <path
+              d="M3 10Q6 15 13 15L43 15Q49 15 53 10"
+              stroke="#ff5827"
+              stroke-width="6"
+              stroke-linecap="round"
+            /></svg
+          >Footwork
+        </h1>
+        <div class="options">
+          <button id="settings-toggle" popovertarget="settings" aria-label="Settings" title="Settings">
+            <svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M3 7h4m6 0h8M3 17h9m6 0h3"/><circle cx="10" cy="7" r="3"/><circle cx="15" cy="17" r="3"/>
+            </svg>Settings
+          </button>
+          <section popover id="settings" aria-label="Settings">
+            <div class="setup-title">
+              <h2>Setup</h2>
+              <button id="reset-setup">Reset</button>
+              <button class="dismiss" aria-label="Close settings" popovertarget="settings" popovertargetaction="hide">
+                <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16"/></svg>
+              </button>
+            </div>
+            <div class="setting-row">
+              <label for="stance">Stance</label>
+              <select id="stance"><option>Regular</option><option>Goofy</option></select>
+            </div>
+            <div class="setting-row"><span>Deck <span id="deck-name"></span></span><button id="underside">View underside</button></div>
+            <div class="swatches" id="decks" role="group" aria-label="Deck graphic"></div>
+            <div class="setting-row"><span>Wheels <span id="wheel-name"></span></span></div>
+            <div class="swatches" id="wheels" role="group" aria-label="Wheel color"></div>
+            <div class="inspect">
+              <h2>Inspect</h2>
+              <label>Foot rig<input type="checkbox" role="switch" id="skeleton" /></label>
+              <label>Wireframe<input type="checkbox" role="switch" id="wireframe" /></label>
+            </div>
+          </section>
+          <div class="views" role="group" aria-label="Camera">
+            <button aria-pressed="true">Angle</button><button aria-pressed="false">Top</button
+            ><button aria-pressed="false">Side</button>
+          </div>
+        </div>
+      </header>
+      <section class="stage">
+        <div class="identity">
+          <div id="tricks" role="group" aria-label="Tricks and riding skills"></div>
+          <label class="compact-tricks">
+            <select aria-label="Trick" id="trick-select"></select>
+            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </label>
+        </div>
+        <div class="viewport">
+          <canvas
+            tabindex="0"
+            aria-label="3D ollie. Drag to orbit, scroll to scrub, or use the timeline. Space plays. Arrow keys step through time."
+          ></canvas>
+          <svg class="directions" aria-hidden="true"><path/><path/></svg>
+          <div id="guides" hidden>
+            <span
+              >Back foot on tail<svg viewBox="0 0 70 63">
+                <path d="M65 3Q14 10 11 58M2 44 11 59 24 47" /></svg
+            ></span>
+            <span
+              >Behind the bolts<svg viewBox="0 0 70 63">
+                <path d="M65 3Q14 10 11 58M2 44 11 59 24 47" /></svg
+            ></span>
+          </div>
+          <div id="status" role="status">Setting up the board…</div>
+        </div>
+        <a id="source" href="https://github.com/samdunn/footwork-source" target="_blank" rel="noopener noreferrer"
+          aria-label="Footwork source on GitHub (opens in a new tab)">GitHub
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3.5 12.5 12 4M4.5 4H12v7.5"/>
+          </svg>
+        </a>
+        <button id="help" aria-label="Controls" title="Controls">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9 9a3 3 0 116 0c0 2.4-3 2.1-3 4.6M12 17h.01" />
+          </svg>
+        </button>
+      </section>
+      <div class="cue">
+        <div class="stage-steps" role="group" aria-label="Trick stages">
+          <button id="previous-stage" aria-label="Previous stage" disabled>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16"/><path d="M18 10.5 12.5 16 18 21.5"/></svg>
+          </button>
+          <strong id="phase">Setup</strong>
+          <button id="next-stage" aria-label="Next stage">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16"/><path d="M14 10.5 19.5 16 14 21.5"/></svg>
+          </button>
+        </div>
+        <span id="instruction"></span>
+      </div>
+      <footer>
+        <div class="playback">
+          <button id="play" title="Play / pause (Space)" aria-label="Play">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path class="start" d="M6 4Q6 2 8 3L21 11Q22.5 12 21 13L8 21Q6 22 6 20Z" />
+              <path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z" />
+            </svg>
+          </button>
+          <button id="loop" aria-pressed="true" aria-label="Loop" title="Repeat trick">
+            <svg
+              width="25"
+              height="25"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 12V9a3 3 0 013-3h14m-4-4 4 4-4 4m5 2v3a3 3 0 01-3 3H4m4 4-4-4 4-4" />
+            </svg>
+          </button>
+        </div>
+        <div class="timeline">
+          <div class="ticks"><div class="progress"></div></div>
+          <div id="stops"></div>
+          <input
+            type="range"
+            min="0"
+            max="850"
+            value="0"
+            step="1"
+            id="scrub"
+            aria-label="Ollie timeline"
+          />
+        </div>
+        <div class="speeds" role="group" aria-label="Playback speed">
+          <button data-speed=".25" aria-pressed="false">0.25×</button
+          ><button data-speed=".5" aria-pressed="true">0.5×</button
+          ><button data-speed="1" aria-pressed="false">1×</button>
+        </div>
+      </footer>
+    </main>
+    <dialog aria-labelledby="guide">
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <h2 id="guide">Controls</h2>
+      <dl>
+        <dt>Play or pause</dt>
+        <dd>Space</dd>
+        <dt>Step one frame</dt>
+        <dd>← &nbsp; →</dd>
+        <dt>Jump to a stage</dt>
+        <dd>Shift + ← &nbsp; →</dd>
+        <dt class="touch-tip">Step on mobile</dt>
+        <dd class="touch-tip">Tap the stage arrows</dd>
+        <dt>Scrub</dt>
+        <dd>Scroll or drag the timeline</dd>
+        <dt>Orbit</dt>
+        <dd>Drag the board</dd>
+        <dt>Zoom</dt>
+        <dd>Pinch or use + / −</dd>
+        <dt>Reset camera</dt>
+        <dd>Choose a view</dd>
+      </dl>
+      <p>
+        Regular places the left foot forward. Goofy puts the right foot forward. Try Top to see foot placement and how the board turns.
+      </p>
+    </dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

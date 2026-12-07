@@ -1,0 +1,16 @@
+{
+  "name": "footwork",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "repository": "github:samdunn/footwork-source",
+  "type": "module",
+  "scripts": {
+    "example": "node examples/inspect.mjs",
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build --base=./ && node portable.mjs && node share.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": { "three": "0.183.2" },
+  "devDependencies": { "vite": "8.4.1" }
+}

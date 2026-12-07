@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "vite build --base=/footwork/ && node share.mjs",
+  "outputDirectory": "dist",
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/footwork", "destination": "/index.html" },
+    { "source": "/footwork/:lesson(ollie|manual|shove-it|pop-shove-it|frontside-180|backside-180|kickflip|heelflip|push|foot-brake|carve|kickturn|tic-tac|hippie-jump|50-50|5-0|nosegrind|boardslide|lipslide|indy|melon)", "destination": "/:lesson.html" },
+    { "source": "/footwork/:path*", "destination": "/:path*" }
+  ]
+}
