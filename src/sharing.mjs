@@ -1,5 +1,9 @@
 // The static HTML and in-app lesson picker must describe the same share card.
-const origin = 'https://www.samdunn.org';
+export const origin = 'https://www.samdunn.org';
+
+export function titleFor(page) {
+  return page.heading + ' | Footwork';
+}
 
 export function previewFor(page) {
   const title = 'Footwork · ' + page.name;
@@ -32,7 +36,7 @@ export function previewFor(page) {
 
 export function updatePreview(page) {
   const tags = previewFor(page);
-  document.title = tags['og:title'];
+  document.title = titleFor(page);
   // Development and the standalone offline file have no share tags.
   const canonical = document.head.querySelector('link[rel="canonical"]');
   if (!canonical) return;

@@ -55,3 +55,7 @@ The shape functions in `src/shape.mjs` are shared by the model and contact solve
 The hosted demo uses the `/footwork/` path. If you host a fork elsewhere, update the origin in `src/sharing.mjs`, the paths in `src/pages.mjs` and `src/main.js`, the build prefix and rewrites in `vercel.json`, and the source link in `index.html`.
 
 The canonical paths are listed in `src/pages.mjs`. Vercel runs `share.mjs` after Vite to write a static HTML head for each trick. The viewer uses the same preview data when switching lessons or navigating browser history. The build checks for both media files. The JPEG and silent H.264 files in `public/share` are 1200 × 630. The 60 fps clips start at their poster frame and wrap through one three-second pass. The kickflip opens at 365 ms and both the pop shove-it and heelflip at 465 ms. These previews are separate from playback in the viewer.
+
+### Search and direct links
+
+Give each lesson a distinct how-to heading and description in `src/pages.mjs`. The build uses those fields, the lesson groups and the timeline cues to generate readable HTML for each lesson and a directory at `/footwork`. The short social titles stay separate. Keep the route list in `vercel.json` in sync with lesson slugs. The site’s robots.txt points to `/footwork/sitemap.xml`, which the build generates from the same list.

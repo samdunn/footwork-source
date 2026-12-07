@@ -1,7 +1,8 @@
 import './style.css';
 import { setupMenu } from './settings';
 import { createStudio } from './studio';
-import { pages, groups } from './pages.mjs';
+import { overview, pages, groups } from './pages.mjs';
+import { guideFor } from './guide.mjs';
 import { updatePreview } from './sharing.mjs';
 import { clamp } from './shape.mjs';
 const $ = (s) => document.querySelector(s);
@@ -51,8 +52,22 @@ function pageIndex() {
     pages.findIndex((p) => p.path === location.pathname.replace(/\/$/, '')),
   );
 }
+const guide = $('#lesson-guide');
+const hosted = location.pathname.startsWith('/footwork');
+function showViewer() {
+  $('#viewer').scrollIntoView();
+  canvas.focus({ preventScroll: true });
+}
+guide.onclick = (e) => {
+  const step = e.target.closest('[data-stage]');
+  if (step) seek(trick.stages[Number(step.dataset.stage)][0]);
+  if (step || e.target.closest('.watch')) {
+    e.preventDefault();
+    showViewer();
+  }
+};
 function choose(index, navigate = true) {
-  if (navigate && location.pathname.startsWith('/footwork') && pageIndex() !== index)
+  if (navigate && hosted && location.pathname !== pages[index].path)
     history.pushState(null, '', pages[index].path + location.search + location.hash);
   const resume = playing;
   pause();
@@ -65,7 +80,9 @@ function choose(index, navigate = true) {
   choice.scrollIntoView({ block: 'nearest' });
   select(choices, choices[index]);
   $('#trick-select').value = index;
-  updatePreview(pages[index]);
+  const page = hosted && /^\/footwork\/?$/.test(location.pathname) ? overview : pages[index];
+  updatePreview(page);
+  if (hosted) guide.innerHTML = guideFor(page, true);
   scrub.setAttribute('aria-label', trick.name + ' timeline');
   canvas.setAttribute(
     'aria-label',
@@ -219,7 +236,7 @@ document.addEventListener('pointerdown', () => {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Tab') keyboardFocus = true;
   if (
-    e.target.closest('#settings') ||
+    e.target.closest('#settings, #lesson-guide') ||
     e.isComposing ||
     dialog.open ||
     e.target.tagName === 'SELECT' ||
@@ -286,11 +303,31 @@ try {
   studio = createStudio(canvas, $('#guides'), trick);
   setupMenu(studio, pause);
   choose(pageIndex(), false);
+  if (hosted) {
+    const instruction = $('#instruction');
+    instruction.href = '#lesson-guide';
+    instruction.title = 'Read the full guide';
+    instruction.onclick = (event) => {
+      event.preventDefault();
+      pause();
+      guide.scrollIntoView();
+      guide.focus({ preventScroll: true });
+    };
+  }
   window.addEventListener('popstate', () => choose(pageIndex(), false));
   $('#status').hidden = true;
 } catch (error) {
   console.error(error);
   $('#status').textContent = 'The 3D view needs WebGL 2. Enable hardware acceleration and reload.';
+  if (hosted) {
+    const link = document.createElement('a');
+    link.href = '#lesson-guide';
+    link.textContent = 'Read the guide';
+    $('#status').append(' ', link);
+    // Without a renderer, use the static pages instead of the in-app picker.
+    choices.forEach((button, i) => (button.onclick = () => location.assign(pages[i].path)));
+    $('#trick-select').onchange = (e) => location.assign(pages[e.target.value].path);
+  }
 }
 if (import.meta.hot)
   import.meta.hot.dispose(() => {
