@@ -1,4 +1,5 @@
 import './style.css';
+import { startPageViews } from './analytics.mjs';
 import { setupMenu } from './settings';
 import { createStudio } from './studio';
 import { overview, pages, groups } from './pages.mjs';
@@ -54,6 +55,7 @@ function pageIndex() {
 }
 const guide = $('#lesson-guide');
 const hosted = location.pathname.startsWith('/footwork');
+const recordPage = import.meta.env.PROD ? startPageViews(location, navigator) : null;
 function showViewer() {
   $('#viewer').scrollIntoView();
   canvas.focus({ preventScroll: true });
@@ -82,6 +84,7 @@ function choose(index, navigate = true) {
   $('#trick-select').value = index;
   const page = hosted && /^\/footwork\/?$/.test(location.pathname) ? overview : pages[index];
   updatePreview(page);
+  recordPage?.();
   if (hosted) guide.innerHTML = guideFor(page, true);
   scrub.setAttribute('aria-label', trick.name + ' timeline');
   canvas.setAttribute(

@@ -59,3 +59,7 @@ The canonical paths are listed in `src/pages.mjs`. Vercel runs `share.mjs` after
 ### Search and direct links
 
 Give each lesson a distinct how-to heading and description in `src/pages.mjs`. The build uses those fields, the lesson groups and the timeline cues to generate readable HTML for each lesson and a directory at `/footwork`. The short social titles stay separate. Keep the route list in `vercel.json` in sync with lesson slugs. The site’s robots.txt points to `/footwork/sitemap.xml`, which the build generates from the same list.
+
+### Web Analytics
+
+On www.samdunn.org, the directory and each lesson report a cookieless page view to the main site’s Vercel Web Analytics project. The URLs come from the same route list as the sitemap. The viewer strips query strings and fragments, respects Do Not Track and Global Privacy Control, and ignores playback, scrubbing, camera changes and repeated selections. Offline builds, forks on other domains and preview deployments send no analytics.
